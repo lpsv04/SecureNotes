@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Поиск — SecureNotes{% endblock %}
+{% block content %}
+<h1>🔍 Поиск заметок</h1>
+<div class="card" style="margin-bottom:1.5rem;">
+  <form method="GET">
+    <div class="flex gap-2">
+      <input type="text" name="q" value="{{ query }}" placeholder="Поиск по заголовку..." autofocus>
+      <button class="btn btn-primary" style="white-space:nowrap;">Найти</button>
+    </div>
+  </form>
+</div>
+
+{% if query %}
+  <p style="color:var(--muted);font-size:.875rem;margin-bottom:1rem;">
+    Результаты для: <strong style="color:var(--text)">{{ query }}</strong> — найдено {{ results|length }}
+  </p>
+  {% for note in results %}
+  <div class="card">
+    <div class="flex justify-between items-center">
+      <a href="/notes/{{ note['id'] }}" style="font-weight:600;color:var(--accent);text-decoration:none;">{{ note['title'] }}</a>
+      <span class="badge {% if note['is_public'] %}badge-public{% else %}badge-private{% endif %}">
+        {% if note['is_public'] %}public{% else %}private{% endif %}
+      </span>
+    </div>
+    <p style="color:var(--muted);font-size:.875rem;margin-top:.4rem;">{{ note['content'][:100] }}</p>
+    <p class="tag" style="margin-top:.3rem;">by {{ note['username'] }}</p>
+  </div>
+  {% else %}
+  <div class="card" style="text-align:center;color:var(--muted);">
+    <p>Ничего не найдено.</p>
+  </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

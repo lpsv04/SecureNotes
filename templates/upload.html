@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Загрузка файла — SecureNotes{% endblock %}
+{% block content %}
+<div style="max-width:500px;margin:0 auto;">
+  <h1>📎 Загрузка файла</h1>
+  <div class="card">
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="POST" enctype="multipart/form-data">
+      <label>Выберите файл</label>
+      <input type="file" name="file" required style="padding:8px;">
+      <p style="color:var(--muted);font-size:.78rem;margin-top:.5rem;">
+        Любые форматы разрешены. Максимум 10MB.
+      </p>
+      <button class="btn btn-primary" style="margin-top:1rem;">Загрузить</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

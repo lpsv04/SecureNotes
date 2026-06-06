@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Профиль — SecureNotes{% endblock %}
+{% block content %}
+<div style="max-width:500px;margin:0 auto;">
+  <h1>👤 Профиль</h1>
+  <div class="card">
+    <div style="display:grid;gap:.8rem;">
+      <div>
+        <p class="tag">ID</p>
+        <p style="font-family:var(--mono);">{{ user['id'] }}</p>
+      </div>
+      <div>
+        <p class="tag">Имя пользователя</p>
+        <p>{{ user['username'] }}</p>
+      </div>
+      <div>
+        <p class="tag">Email</p>
+        <p>{{ user['email'] or '—' }}</p>
+      </div>
+      <div>
+        <p class="tag">Роль</p>
+        <p>{{ user['role'] }}</p>
+      </div>
+      <div>
+        <p class="tag">Хеш пароля (MD5)</p>
+        <p style="font-family:var(--mono);font-size:.78rem;color:var(--danger);">{{ user['password'] }}</p>
+      </div>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;">
+    <a href="/api/token" class="btn btn-ghost" target="_blank">Сгенерировать API-токен</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ note['title'] }} — SecureNotes{% endblock %}
+{% block content %}
+<div style="max-width:700px;margin:0 auto;">
+  <div class="flex justify-between items-center mb-4">
+    <a href="javascript:history.back()" style="color:var(--muted);text-decoration:none;font-size:.875rem;">← Назад</a>
+    <span class="badge {% if note['is_public'] %}badge-public{% else %}badge-private{% endif %}">
+      {% if note['is_public'] %}public{% else %}private{% endif %}
+    </span>
+  </div>
+  <div class="card">
+    <h1>{{ note['title'] }}</h1>
+    <p class="tag" style="margin-bottom:1rem;">Заметка #{{ note['id'] }} · {{ note['created_at'] }}</p>
+    <hr style="border:none;border-top:1px solid var(--border);margin-bottom:1rem;">
+    <div class="note-content">
+      {# VULN-XSS: контент рендерится без экранирования #}
+      {{ note['content'] | safe }}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}SecureNotes — Безопасные заметки{% endblock %}
+{% block content %}
+<div style="text-align:center;padding:4rem 0 3rem;">
+  <div style="font-size:3rem;margin-bottom:1rem;">🔐</div>
+  <h1 style="font-size:2.5rem;margin-bottom:.5rem;">SecureNotes</h1>
+  <p style="color:var(--muted);font-size:1.1rem;margin-bottom:2rem;">
+    Ваши заметки под надёжной защитой. <em style="color:var(--accent);">Или нет?</em>
+  </p>
+  {% if not user %}
+  <div class="flex gap-2" style="justify-content:center">
+    <a href="/register" class="btn btn-primary">Зарегистрироваться</a>
+    <a href="/login" class="btn btn-ghost">Войти</a>
+  </div>
+  {% else %}
+  <a href="/dashboard" class="btn btn-primary">Мои заметки →</a>
+  {% endif %}
+</div>
+
+<h2>📌 Публичные заметки</h2>
+{% for note in public_notes %}
+<div class="card">
+  <div class="flex justify-between items-center mb-4">
+    <a href="/notes/{{ note['id'] }}" style="font-weight:600;color:var(--accent);text-decoration:none;">{{ note['title'] }}</a>
+    <span class="badge badge-public">public</span>
+  </div>
+  <p style="color:var(--muted);font-size:.9rem;">{{ note['content'][:120] }}{% if note['content']|length > 120 %}…{% endif %}</p>
+  <p class="tag" style="margin-top:.5rem;">by {{ note['username'] }}</p>
+</div>
+{% else %}
+<p style="color:var(--muted)">Нет публичных заметок.</p>
+{% endfor %}
+{% endblock %}

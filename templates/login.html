@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Вход — SecureNotes{% endblock %}
+{% block content %}
+<div style="max-width:400px;margin:4rem auto;">
+  <div class="card">
+    <h1 style="margin-bottom:1.5rem;">🔑 Вход</h1>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="POST">
+      <label>Имя пользователя</label>
+      <input type="text" name="username" required autofocus placeholder="admin">
+      <label>Пароль</label>
+      <input type="password" name="password" required placeholder="••••••••">
+      <button class="btn btn-primary" style="width:100%;margin-top:1.2rem;">Войти</button>
+    </form>
+    <p style="text-align:center;margin-top:1rem;font-size:.85rem;color:var(--muted)">
+      Нет аккаунта? <a href="/register" style="color:var(--accent)">Регистрация</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

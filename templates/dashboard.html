@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SecureNotes{% endblock %}
+{% block content %}
+<div class="flex justify-between items-center mb-4">
+  <h1>📋 Мои заметки</h1>
+  <a href="/notes/new" class="btn btn-primary">+ Новая заметка</a>
+</div>
+
+{% if notes %}
+  {% for note in notes %}
+  <div class="card">
+    <div class="flex justify-between items-center">
+      <div>
+        <a href="/notes/{{ note['id'] }}" style="font-weight:600;color:var(--accent);text-decoration:none;font-size:1.05rem;">
+          {{ note['title'] }}
+        </a>
+        <span class="badge {% if note['is_public'] %}badge-public{% else %}badge-private{% endif %}" style="margin-left:.5rem;">
+          {% if note['is_public'] %}public{% else %}private{% endif %}
+        </span>
+      </div>
+      <form method="POST" action="/notes/{{ note['id'] }}/delete" style="display:inline;">
+        <button class="btn btn-danger" style="padding:4px 12px;font-size:.78rem;" onclick="return confirm('Удалить?')">✕</button>
+      </form>
+    </div>
+    <p style="color:var(--muted);font-size:.875rem;margin-top:.4rem;">
+      {{ note['content'][:100] }}{% if note['content']|length > 100 %}…{% endif %}
+    </p>
+    <p class="tag" style="margin-top:.4rem;">{{ note['created_at'] }}</p>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="card" style="text-align:center;color:var(--muted);padding:3rem;">
+    <p>Нет заметок. <a href="/notes/new" style="color:var(--accent)">Создать первую?</a></p>
+  </div>
+{% endif %}
+
+{% if files %}
+<h2 style="margin-top:2rem;">📁 Мои файлы</h2>
+{% for f in files %}
+<div class="card">
+  <div class="flex justify-between items-center">
+    <span style="font-family:var(--mono);font-size:.875rem;">{{ f['original_name'] }}</span>
+    <a href="/files/{{ f['filename'] }}" class="btn btn-ghost" style="padding:4px 12px;font-size:.78rem;">↓ Download</a>
+  </div>
+</div>
+{% endfor %}
+{% endif %}
+{% endblock %}
